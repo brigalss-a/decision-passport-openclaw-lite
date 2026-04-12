@@ -7,3 +7,9 @@ artifacts/
 .env
 .env.local
 .env.*
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/

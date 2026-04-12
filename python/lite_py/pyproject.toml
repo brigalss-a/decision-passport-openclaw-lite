@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "decision-passport-openclaw-lite-py"
+version = "0.1.0"
+description = "Python verification surface for OpenClaw Lite bundles"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Decision Passport Maintainers" }]
+classifiers = [
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Topic :: Software Development :: Libraries"
+]
+
+[project.urls]
+Homepage = "https://github.com/brigalss-a/decision-passport-openclaw-lite"
+Repository = "https://github.com/brigalss-a/decision-passport-openclaw-lite"
+Issues = "https://github.com/brigalss-a/decision-passport-openclaw-lite/issues"
+
+[project.scripts]
+openclaw-lite-verify = "openclaw_lite.verifier:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

@@ -7,7 +7,7 @@ Decision Passport adds verifiable audit trails to OpenClaw.
 
 Add a portable, append-only audit trail to every OpenClaw agent action. No database, no API dependency, offline verification included.
 
-**TypeScript** · **OpenClaw compatible** · **Lite mode** · **No database** · **Offline verify** · **2 minute setup**
+**TypeScript recorder** · **Python offline verifier** · **OpenClaw compatible** · **No database** · **2 minute setup**
 
 <!-- markdownlint-disable MD033 -->
 <p align="center">
@@ -23,7 +23,7 @@ Add a portable, append-only audit trail to every OpenClaw agent action. No datab
 | --- | --- |
 | Status | Public preview |
 | API stability | Pre-1.0, changes possible |
-| Verification scope | Hash-chain integrity plus manifest chain hash checks |
+| Verification scope | TypeScript and Python verify hash-chain integrity and manifest chain-hash checks |
 | Security disclosure | See `SECURITY.md`, report privately via email |
 | Recommended usage | Practical OpenClaw proof wrapper for material transitions |
 | Not yet included | Runtime enforcement, enterprise control-plane, claim tokens |
@@ -32,8 +32,8 @@ Add a portable, append-only audit trail to every OpenClaw agent action. No datab
 
 1. Reasoning summaries, tool intents, and tool result summaries are chained into an append-only proof artifact.
 2. Checkpoint mode can record high-value action boundaries with bounded structured context.
-2. Tampering with payloads or chain links is detected by offline verification.
-3. Artifacts can be exported and verified without database dependencies.
+3. Tampering with payloads or chain links is detected by offline verification.
+4. Artifacts can be exported and verified without database dependencies.
 
 ## What this does not prove
 
@@ -83,7 +83,7 @@ pnpm demo
       { "sequence": 1, "action_type": "EXECUTION_PENDING",    "actor_id": "openclaw-agent-01" },
       { "sequence": 2, "action_type": "EXECUTION_SUCCEEDED",  "actor_id": "openclaw-agent-01" }
     ],
-    "manifest": { "record_count": 3, "chain_hash": "sha256:..." }
+    "manifest": { "record_count": 3, "chain_hash": "..." }
   },
   "verification": {
     "status": "PASS",
@@ -94,8 +94,6 @@ pnpm demo
   }
 }
 ```
-
-Current local run on 2026-04-05: 49 tests passing (`pnpm test`).
 
 ---
 
@@ -118,6 +116,17 @@ OpenClaw actions become traceable, exportable, and independently verifiable.
 This repository is a practical proof wrapper, not a runtime enforcement system and not an enterprise control-plane.
 
 ---
+
+## Verify with Python
+
+The Python package verifies existing Lite bundles; recording and middleware APIs are provided by the TypeScript package.
+
+```bash
+python -m pip install -e python/lite_py
+openclaw-lite-verify path/to/bundle.json
+```
+
+For the Python API, package limits, and test instructions, see [python/lite_py/README.md](python/lite_py/README.md).
 
 ## Before / After
 
@@ -382,9 +391,9 @@ Exported bundles are portable JSON:
       "actor_type": "ai_agent",
       "action_type": "AI_RECOMMENDATION",
       "payload": { "summary": "...", "confidence": 0.91, "type": "reasoning_summary" },
-      "payload_hash": "sha256:...",
+      "payload_hash": "...",
       "prev_hash": "GENESIS_00000...",
-      "record_hash": "sha256:..."
+      "record_hash": "..."
     }
   ],
   "manifest": {
@@ -392,7 +401,7 @@ Exported bundles are portable JSON:
     "record_count": 3,
     "first_record_id": "uuid-...",
     "last_record_id": "uuid-...",
-    "chain_hash": "sha256:..."
+    "chain_hash": "..."
   }
 }
 ```
@@ -514,6 +523,7 @@ Simulates: reasoning → read_file → write_file → bundle → PASS
 | Offline verifier | ✓ | ✓ |
 | No database required | ✓ | ✓ |
 | HTML verification report | ✓ | ✓ |
+| Python offline verifier (this repo only) | ✓ | Not assessed |
 | Execution claims (single-use auth) | N/A | ✓ |
 | Guard enforcement (blocking) | N/A | ✓ |
 | Replay protection | N/A | ✓ |

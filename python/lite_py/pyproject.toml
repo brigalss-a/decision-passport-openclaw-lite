@@ -25,6 +25,9 @@ Issues = "https://github.com/brigalss-a/decision-passport-openclaw-lite/issues"
 [project.scripts]
 openclaw-lite-verify = "openclaw_lite.verifier:main"
 
+[project.optional-dependencies]
+test = ["pytest>=8.0,<10"]
+
 [tool.setuptools]
 package-dir = {"" = "src"}
 
